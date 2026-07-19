@@ -1,0 +1,236 @@
+let message =
+"Meri jan ❤️ Aaj ka din bohat special hai kyun ke aaj ka din aap ka hai. Aap meri life ka bohat pyara hissa hain. Allah kare aap ki zindagi hamesha khushiyon, success aur pyar se bhari rahe. Happy Birthday Mohiz ❤️🥹";
+
+
+let index = 0;
+
+
+
+// Surprise Start
+
+function startSurprise(){
+
+    document.querySelector(".loader").style.display="none";
+
+    document.getElementById("main").style.display="block";
+
+
+    startScan();
+
+    createHearts();
+
+}
+
+
+
+// Hacker Scan
+
+function startScan(){
+
+    let bar = document.getElementById("bar");
+
+    let width = 0;
+
+
+    let timer = setInterval(function(){
+
+
+        if(width >= 100){
+
+            clearInterval(timer);
+
+
+            document.getElementById("scanText").innerHTML =
+            "System Scan Complete ✅❤️";
+
+
+        }
+
+        else{
+
+            width++;
+
+            bar.style.width = width + "%";
+
+        }
+
+
+    },30);
+
+
+}
+
+
+
+// Love Virus
+
+function nextStep(){
+
+
+document.getElementById("virus").innerHTML =
+"🦠 LOVE VIRUS DETECTED ❤️<br><br>" +
+"Warning: Mohiz ke heart mein unlimited happiness install ho rahi hai 😍";
+
+
+setTimeout(function(){
+
+
+document.getElementById("birthday").style.display="block";
+
+
+typingEffect();
+
+
+},2000);
+
+
+
+}
+
+
+
+
+// Typing Romantic Message
+
+function typingEffect(){
+
+
+if(index < message.length){
+
+
+document.getElementById("typing").innerHTML +=
+message.charAt(index);
+
+
+index++;
+
+
+setTimeout(typingEffect,70);
+
+
+}
+
+
+}
+
+
+
+
+// Final Heart Lock
+
+function heartLock(){
+
+
+document.getElementById("final").innerHTML =
+
+"💍❤️ HEART LOCKED FOREVER ❤️💍<br><br>" +
+
+"Forever happiness for Mohiz ✨❤️";
+
+
+fireworks();
+
+
+}
+
+
+
+
+// Floating Hearts
+
+function createHearts(){
+
+
+setInterval(function(){
+
+
+let heart =
+document.createElement("span");
+
+
+heart.innerHTML="❤️";
+
+
+heart.style.position="fixed";
+
+heart.style.bottom="-20px";
+
+heart.style.left =
+Math.random()*100+"%";
+
+
+heart.style.fontSize =
+(20+Math.random()*25)+"px";
+
+
+heart.style.animation =
+"float "+(3+Math.random()*5)+"s linear";
+
+
+document.querySelector(".hearts")
+.appendChild(heart);
+
+
+
+setTimeout(function(){
+
+heart.remove();
+
+},8000);
+
+
+
+},500);
+
+
+
+}
+
+
+
+
+// Fireworks Effect
+
+function fireworks(){
+
+
+for(let i=0;i<50;i++){
+
+
+let fire =
+document.createElement("div");
+
+
+fire.innerHTML="✨";
+
+
+fire.style.position="fixed";
+
+
+fire.style.left =
+Math.random()*100+"vw";
+
+
+fire.style.top =
+Math.random()*100+"vh";
+
+
+fire.style.fontSize="30px";
+
+
+document.body.appendChild(fire);
+
+
+
+setTimeout(function(){
+
+fire.remove();
+
+},3000);
+
+
+
+}
+
+
+}
